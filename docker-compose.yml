@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda start --overprovisioned --smp 1 --memory 512M --reserve-memory 0M --node-id 0 --check=false
+    ports:
+      - "9092:9092"   # Kafka broker port
+      - "9644:9644"   # Redpanda admin API
+
+ console:
+  image: redpandadata/console:latest
+  environment:
+    KAFKA_BROKERS: redpanda:9092
+  ports:
+    - "18080:8080"
+  depends_on:
+    - redpanda
